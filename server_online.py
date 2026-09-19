@@ -368,7 +368,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def check_host(self):
         host = self.headers.get('Host', '')
-        if os.environ.get('LOCKIN_PUBLIC') == '1':
+        if os.environ.get('LOCKIN_PUBLIC') == '1' or os.environ.get('RENDER') == 'true':
             proto = self.headers.get('X-Forwarded-Proto', 'https').split(',')[0].strip()
             return f'{proto}://{host}'
         port = self.server.server_address[1]
@@ -485,14 +485,14 @@ def main():
         if not (DATA / (name + '.csv')).exists():
             write_table(name, [])
     try:
-        public = os.environ.get('LOCKIN_PUBLIC') == '1'
+        public = os.environ.get('LOCKIN_PUBLIC') == '1' or os.environ.get('RENDER') == 'true'
         host = '0.0.0.0' if public else '127.0.0.1'
         port = int(os.environ.get('PORT', '5000'))
         server = ThreadingHTTPServer((host, port), Handler)
     except OSError:
         print('Port 5000 is already in use. Close the other LockIN window, then try again.')
         return
-    public = os.environ.get('LOCKIN_PUBLIC') == '1'
+    public = os.environ.get('LOCKIN_PUBLIC') == '1' or os.environ.get('RENDER') == 'true'
     if public:
         print(f'\nLockIN backend is running publicly on port {server.server_address[1]}.\n')
     else:
