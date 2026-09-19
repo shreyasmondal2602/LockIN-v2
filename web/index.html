@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="LockIN study sessions, website blocking and personal distraction insights.">
+  <title>LockIN · A little more present</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/cyberpunk.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div id="cyber-ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+  <a class="skip" href="#main">Skip to content</a>
+  <div id="app"><main id="main" class="loading">Opening LockIN…</main></div>
+  <dialog id="detail-dialog" aria-label="Day details"></dialog>
+  <dialog id="mentor-dialog" aria-label="Focus mentor"></dialog>
+  <dialog id="confirm-dialog" aria-label="Confirm action"></dialog>
+  <div id="toasts" role="status" aria-live="polite"></div>
+  <dialog id="setup-dialog">
+    <div class="dialog-head"><h2>Connect the LockIN extension</h2><button type="button" data-action="close-setup" class="icon-button" aria-label="Close instructions">×</button></div>
+    <ol class="setup-steps">
+      <li>Extract the complete downloaded ZIP into a folder on your laptop.</li>
+      <li>In Chrome, open <strong>chrome://extensions</strong>. In Edge, open <strong>edge://extensions</strong>.</li>
+      <li>Turn on <strong>Developer mode</strong>, then choose <strong>Load unpacked</strong>.</li>
+      <li>Select the <strong>extension</strong> folder inside the extracted LockIN folder.</li>
+      <li>Reload this portal in the same browser profile. The connection should turn green.</li>
+    </ol>
+    <p class="muted">The extension restricts selected websites in this browser profile. Phone apps, other browsers and incognito windows are outside its scope. You can always end a session early from the extension popup.</p>
+    <button type="button" data-action="reload" class="button primary">Reload and connect</button>
+  </dialog>
+</body>
+</html>
